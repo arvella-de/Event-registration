@@ -1,0 +1,115 @@
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--card);
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.registration-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 820px;
+}
+
+.registration-table thead {
+  background-color: #eaf1f8;
+}
+
+.registration-table th {
+  padding: 14px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--navy);
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+
+.registration-table td {
+  padding: 12px 14px;
+  color: var(--text);
+  border-bottom: 1px solid #eeeeee;
+  vertical-align: top;
+}
+
+.registration-table tbody tr:hover {
+  background-color: #f5f8fc;
+}
+
+.cellStrong {
+  display: block;
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.cellMuted {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.status-confirmed {
+  background-color: #e7f6ec;
+  color: var(--success);
+}
+
+.status-cancelled {
+  background-color: #fdeceb;
+  color: var(--danger);
+}
+
+.rowActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.actionButton {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.actionButton.edit {
+  background-color: #eaf1f8;
+  color: var(--blue);
+}
+
+.actionButton.edit:hover {
+  background-color: #d7e5f5;
+}
+
+.actionButton.delete {
+  background-color: #fdeceb;
+  color: var(--danger);
+}
+
+.actionButton.delete:hover:not(:disabled) {
+  background-color: #f9d7d4;
+}
+
+.actionButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.empty-message {
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  background-color: var(--card);
+  border-radius: 8px;
+}

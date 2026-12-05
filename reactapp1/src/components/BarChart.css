@@ -1,0 +1,71 @@
+.barChart {
+  background-color: var(--card);
+  border-radius: 10px;
+  padding: 20px 22px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.barChart h3 {
+  margin: 0 0 16px;
+  color: var(--navy);
+  font-size: 17px;
+}
+
+.barChartEmpty {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.barList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: minmax(90px, 40%) 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.barLabel {
+  font-size: 13px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barTrack {
+  background-color: #eaf1f8;
+  border-radius: 999px;
+  height: 12px;
+  overflow: hidden;
+  display: block;
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--blue), #4a86d8);
+  min-width: 2px;
+}
+
+.barValue {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--navy);
+  min-width: 24px;
+  text-align: right;
+}
+
+@media (max-width: 480px) {
+  .barRow {
+    grid-template-columns: minmax(70px, 45%) 1fr auto;
+  }
+}

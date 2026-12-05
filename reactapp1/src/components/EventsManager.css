@@ -1,0 +1,141 @@
+.eventsManager {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.eventsListHeader h2 {
+  margin: 0 0 4px;
+  color: var(--navy);
+  font-size: 22px;
+}
+
+.eventsListHeader p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.eventAdminGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.eventAdminCard {
+  background-color: var(--card);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.eventAdminTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.eventAdminCategory {
+  background-color: #eaf1f8;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.eventAdminSeats {
+  color: var(--success);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.eventAdminSeats.isFull {
+  color: var(--danger);
+}
+
+.eventAdminCard h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 18px;
+}
+
+.eventAdminDesc {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.eventAdminMeta {
+  margin: 0 0 16px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.eventAdminMeta div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #eef2f7;
+  padding-top: 6px;
+}
+
+.eventAdminMeta dt {
+  color: var(--muted);
+  font-weight: bold;
+}
+
+.eventAdminMeta dd {
+  margin: 0;
+  color: var(--text);
+  text-align: right;
+}
+
+.eventAdminActions {
+  display: flex;
+  gap: 8px;
+}
+
+.eventAdminActions .actionButton {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.eventAdminActions .actionButton.edit {
+  background-color: #eaf1f8;
+  color: var(--blue);
+}
+
+.eventAdminActions .actionButton.edit:hover {
+  background-color: #d7e5f5;
+}
+
+.eventAdminActions .actionButton.delete {
+  background-color: #fdeceb;
+  color: var(--danger);
+}
+
+.eventAdminActions .actionButton.delete:hover:not(:disabled) {
+  background-color: #f9d7d4;
+}
+
+.eventAdminActions .actionButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  .eventAdminGrid {
+    grid-template-columns: 1fr;
+  }
+}

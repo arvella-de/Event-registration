@@ -1,0 +1,85 @@
+.navBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 40px;
+  background-color: var(--navy);
+  flex-wrap: wrap;
+}
+
+.navBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo {
+  width: 72px;
+  height: auto;
+}
+
+.brandText {
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+.topMenu {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.links {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.links:hover {
+  color: #cfe0f5;
+}
+
+.navUser {
+  color: #cfe0f5;
+  font-size: 14px;
+}
+
+.navLogout {
+  background-color: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.navLogout:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+@media (max-width: 700px) {
+  .navBar {
+    padding: 10px 16px;
+    justify-content: center;
+  }
+
+  .topMenu {
+    gap: 14px;
+    justify-content: center;
+  }
+
+  .brandText {
+    font-size: 16px;
+  }
+}

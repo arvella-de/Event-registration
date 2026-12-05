@@ -1,0 +1,70 @@
+.filterBar {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1.2fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+  background-color: var(--card);
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  margin-bottom: 18px;
+}
+
+.filterField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.filterField label {
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.filterField input,
+.filterField select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #c7d2df;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: white;
+  color: var(--text);
+}
+
+.filterField input:focus,
+.filterField select:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.clearFilters {
+  background-color: #eef2f7;
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.clearFilters:hover {
+  background-color: #e0e8f2;
+}
+
+@media (max-width: 1000px) {
+  .filterBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .filterBar {
+    grid-template-columns: 1fr;
+  }
+}

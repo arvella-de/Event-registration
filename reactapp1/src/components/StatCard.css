@@ -1,0 +1,48 @@
+.statCard {
+  background-color: var(--card);
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  border-left: 5px solid var(--blue);
+  min-width: 0;
+}
+
+.statLabel {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.statValue {
+  margin: 0;
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--navy);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.statHint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tone-navy {
+  border-left-color: var(--navy);
+}
+
+.tone-green {
+  border-left-color: var(--success);
+}
+
+.tone-amber {
+  border-left-color: #d98b00;
+}
+
+.tone-amber .statValue {
+  font-size: 18px;
+}

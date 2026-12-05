@@ -1,0 +1,61 @@
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(10, 25, 45, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.modalCard {
+  background-color: var(--card);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 680px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modalHeader h2 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--navy);
+}
+
+.modalClose {
+  background: none;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--muted);
+  padding: 0 6px;
+}
+
+.modalClose:hover {
+  color: var(--danger);
+}
+
+.modalBody {
+  padding: 24px;
+}
+
+@media (max-width: 600px) {
+  .modalOverlay {
+    padding: 16px 10px;
+  }
+
+  .modalBody {
+    padding: 16px;
+  }
+}
