@@ -21,11 +21,16 @@ export default function Nav() {
 
       <ul className="topMenu">
         <li><Link to="/" className="links">Home</Link></li>
+
+        {isAuthenticated && (
+          <li><Link to="/dashboard" className="links">Dashboard</Link></li>
+        )}
+
         <li><Link to="/services" className="links">Events</Link></li>
+        <li><Link to="/contact" className="links">Contact</Link></li>
 
         {isAuthenticated ? (
           <>
-            <li><Link to="/dashboard" className="links">Dashboard</Link></li>
             <li className="navUser">Hi, {user?.name || user?.username}</li>
             <li>
               <button type="button" className="navLogout" onClick={handleLogout}>

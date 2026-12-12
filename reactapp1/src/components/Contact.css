@@ -1,0 +1,107 @@
+.contactPage {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+
+.contactHeader {
+  background-color: var(--navy);
+  color: white;
+  padding: 30px;
+  border-radius: 10px;
+  margin-bottom: 28px;
+}
+
+.contactHeader h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  color: white;
+}
+
+.contactHeader p {
+  margin: 0;
+  color: #e1eaf4;
+  font-size: 15px;
+}
+
+.contactLayout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 22px;
+}
+
+.contactInfo,
+.contactForm {
+  background-color: var(--card);
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.contactInfo h2 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+.contactInfo p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contactForm label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #374151;
+}
+
+.contactForm input,
+.contactForm textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.contactButton {
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--blue);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.contactButton:hover {
+  background-color: var(--blue-dark);
+}
+
+.contactMessage {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.contactMessage.error {
+  color: var(--danger);
+}
+
+.contactMessage.success {
+  color: var(--success);
+}
+
+@media (max-width: 720px) {
+  .contactLayout {
+    grid-template-columns: 1fr;
+  }
+}
