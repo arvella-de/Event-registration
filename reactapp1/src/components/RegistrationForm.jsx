@@ -36,8 +36,7 @@ export default function RegistrationForm({
   const [loadingEvents, setLoadingEvents] = useState(!events)
   const [saving, setSaving] = useState(false)
 
-  // Keep the dropdown in sync with the event list supplied by the parent
-  // (or fetch it when this form is used on its own).
+ 
   useEffect(() => {
     if (events && events.length > 0) {
       setEventsList(events)
@@ -65,8 +64,7 @@ export default function RegistrationForm({
     }
   }, [events])
 
-  // Prefill the form when editing, or preselect the event passed from the
-  // public Events page ("Register" button).
+  
   useEffect(() => {
     if (initialRegistration) {
       setForm({
@@ -147,8 +145,7 @@ export default function RegistrationForm({
       onSaved?.(data)
 
       if (!isEdit) {
-        // Reset the form but keep the selected event so several students can
-        // be registered for the same event quickly.
+       
         setForm({ ...EMPTY_FORM, eventId: form.eventId })
 
         // Refresh seat counts after a successful registration.
@@ -156,7 +153,7 @@ export default function RegistrationForm({
           const refreshed = await api.get('/events')
           setEventsList(refreshed)
         } catch {
-          // Not critical if the refresh fails.
+        
         }
       }
     } catch (error) {

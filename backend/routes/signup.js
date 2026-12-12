@@ -8,7 +8,7 @@ const USERNAME_REGEX = /^[A-Za-z0-9_.-]{3,30}$/;
 
 router.post("/", async (req, res, next) => {
   try {
-    // Trim input so " alice " and "alice" are treated the same.
+    
     const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
     const username =
       typeof req.body.username === "string" ? req.body.username.trim() : "";
@@ -35,7 +35,7 @@ router.post("/", async (req, res, next) => {
 
     const users = req.app.locals.users;
 
-    // Clear duplicate message before trying to insert.
+  
     const existing = await users.findOne({ username });
     if (existing) {
       return res.status(409).json({
@@ -54,7 +54,7 @@ router.post("/", async (req, res, next) => {
 
     res.status(201).json({ message: "Signup successful! You can now log in." });
   } catch (error) {
-    // The unique index on users.username protects against race conditions.
+  
     if (error.code === 11000) {
       return res.status(409).json({
         message: "That username is already taken. Please choose another.",

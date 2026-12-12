@@ -23,8 +23,7 @@ function Login() {
 
     try {
       const data = await api.post('/login', { username, password })
-      // Save the JWT + user in context/localStorage, then continue to the
-      // page the user originally tried to open (or the dashboard).
+      
       login(data.token, data.user)
       navigate(location.state?.from || '/dashboard', { replace: true })
     } catch (error) {

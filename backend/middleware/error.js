@@ -5,8 +5,6 @@ function notFound(req, res) {
   });
 }
 
-// Central error handler. Routes can pass errors here with next(error)
-// or throw inside async handlers (Express 5 forwards rejected promises).
 function errorHandler(err, req, res, next) {
   if (res.headersSent) {
     return next(err);

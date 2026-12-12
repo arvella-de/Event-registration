@@ -2,7 +2,7 @@ const { MongoClient } = require("mongodb");
 const bcrypt = require("bcryptjs");
 const config = require("./config");
 
-// Helper: return a YYYY-MM-DD date N days from today so the demo is "upcoming".
+
 function daysFromNow(days) {
   const date = new Date();
   date.setDate(date.getDate() + days);

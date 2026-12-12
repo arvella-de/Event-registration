@@ -1,5 +1,4 @@
-// Small fetch wrapper shared by every component.
-// The base URL comes from VITE_API_URL, so nothing is hardcoded in components.
+
 const API_URL = (
   import.meta.env.VITE_API_URL || "http://localhost:3000"
 ).replace(/\/$/, "");
@@ -15,8 +14,6 @@ export function setToken(token) {
   else localStorage.removeItem(TOKEN_KEY);
 }
 
-// Perform a request and turn non-2xx responses into thrown errors that
-// include the status code and the server's validation payload.
 async function request(path, { method = "GET", body } = {}) {
   const headers = { "Content-Type": "application/json" };
   const token = getToken();

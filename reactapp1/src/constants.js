@@ -1,4 +1,4 @@
-// Shared option lists so forms and filters always match.
+
 export const DEPARTMENTS = [
   "Computer Science",
   "Information Technology",

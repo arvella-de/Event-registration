@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import './Modal.css'
 
-// Reusable accessible modal used for the edit-registration flow.
+
 export default function Modal({ title, onClose, children }) {
   useEffect(() => {
     function handleKey(event) {

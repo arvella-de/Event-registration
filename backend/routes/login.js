@@ -37,7 +37,7 @@ router.post("/", async (req, res, next) => {
       });
     }
 
-    // Sign a JWT that the frontend stores and sends on protected requests.
+    
     const token = jwt.sign(
       { username: user.username, name: user.name },
       config.jwtSecret,

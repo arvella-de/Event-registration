@@ -1,7 +1,7 @@
 import { DEPARTMENTS } from '../constants'
 import './SearchFilterBar.css'
 
-// Live search + event/department filters + date sort for registrations.
+
 export default function SearchFilterBar({
   search,
   event,

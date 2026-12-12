@@ -1,5 +1,4 @@
-// Central place for all environment-driven settings.
-// Values come from backend/.env (loaded by dotenv) and fall back to safe defaults.
+
 require("dotenv").config();
 
 const config = {

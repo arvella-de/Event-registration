@@ -47,7 +47,7 @@ function Signup() {
         password,
       })
 
-      // Send the new user to login and show the success message there.
+      
       navigate('/login', {
         replace: true,
         state: { message: data.message, username: username.trim() },

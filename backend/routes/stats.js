@@ -3,7 +3,7 @@ const authenticate = require("../middleware/auth");
 
 const router = express.Router();
 
-// GET /stats - summary used by the dashboard overview (protected).
+
 router.get("/", authenticate, async (req, res, next) => {
   try {
     const db = req.app.locals.db;
@@ -19,7 +19,7 @@ router.get("/", authenticate, async (req, res, next) => {
 
     const confirmed = registrations.filter((r) => r.status === "confirmed");
 
-    // Count confirmed seats per event, then derive seats remaining.
+    
     const perEventMap = new Map(
       events.map((event) => [
         String(event._id),
@@ -51,7 +51,7 @@ router.get("/", authenticate, async (req, res, next) => {
       seatsRemaining: row.seatsRemaining,
     }));
 
-    // Group registrations by department for the bar chart.
+  
     const departmentMap = {};
     registrations.forEach((registration) => {
       const key = registration.department || "Unassigned";

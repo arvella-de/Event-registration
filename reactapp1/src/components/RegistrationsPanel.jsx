@@ -13,7 +13,7 @@ export default function RegistrationsPanel() {
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
 
-  // Filter state.
+  
   const [search, setSearch] = useState('')
   const [eventFilter, setEventFilter] = useState('')
   const [department, setDepartment] = useState('')
@@ -23,7 +23,7 @@ export default function RegistrationsPanel() {
   const [busyId, setBusyId] = useState('')
   const [refreshKey, setRefreshKey] = useState(0)
 
-  // Events are needed for the filter dropdown and the edit form.
+  
   useEffect(() => {
     let ignore = false
 
@@ -33,7 +33,7 @@ export default function RegistrationsPanel() {
         if (!ignore) setEvents(data)
       })
       .catch(() => {
-        // The table can still work without the event list.
+        
       })
 
     return () => {
@@ -41,7 +41,7 @@ export default function RegistrationsPanel() {
     }
   }, [refreshKey])
 
-  // Debounced fetch: runs 300ms after the user stops typing / changes filters.
+  
   useEffect(() => {
     let ignore = false
 

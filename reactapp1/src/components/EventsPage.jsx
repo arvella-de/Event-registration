@@ -43,8 +43,7 @@ export default function EventsPage() {
     }
   }, [])
 
-  // Send logged-in users straight to the pre-filled form. Logged-out users
-  // go to login and are returned to the same form afterwards.
+ 
   function handleRegister(event) {
     const target = `/dashboard?tab=new-registration&event=${event._id}`
     if (isAuthenticated) {

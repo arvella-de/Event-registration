@@ -9,8 +9,7 @@ const {
 
 const router = express.Router();
 
-// Validate and normalise an event payload. Returns the clean values and
-// a per-field errors object so the client can show inline messages.
+
 function validateEvent(body) {
   const values = {
     title: trim(body.title),
@@ -55,7 +54,7 @@ function validateEvent(body) {
   return { values, errors };
 }
 
-// Build a confirmed-registration count per event in one query.
+
 async function getConfirmedCounts(db) {
   const rows = await db
     .collection("registrations")
@@ -70,7 +69,7 @@ async function getConfirmedCounts(db) {
   return counts;
 }
 
-// Add registeredCount / seatsRemaining so the UI can show remaining seats.
+
 function decorateEvent(event, count = 0) {
   const capacity = Number(event.capacity) || 0;
   return {
@@ -80,7 +79,7 @@ function decorateEvent(event, count = 0) {
   };
 }
 
-// GET /events - list all events (public), soonest first.
+
 router.get("/", async (req, res, next) => {
   try {
     const events = req.app.locals.db.collection("events");
@@ -97,7 +96,6 @@ router.get("/", async (req, res, next) => {
   }
 });
 
-// GET /events/:id - single event (public).
 router.get("/:id", async (req, res, next) => {
   try {
     const id = toObjectId(req.params.id);
@@ -116,7 +114,7 @@ router.get("/:id", async (req, res, next) => {
   }
 });
 
-// POST /events - create an event (protected).
+
 router.post("/", authenticate, async (req, res, next) => {
   try {
     const { values, errors } = validateEvent(req.body);
@@ -126,7 +124,7 @@ router.post("/", authenticate, async (req, res, next) => {
 
     const events = req.app.locals.db.collection("events");
 
-    // Keep the schedule sane: no identical title on the same day.
+  
     const duplicate = await events.findOne({
       title: values.title,
       date: values.date,
@@ -149,7 +147,7 @@ router.post("/", authenticate, async (req, res, next) => {
   }
 });
 
-// PUT /events/:id - update an event (protected).
+
 router.put("/:id", authenticate, async (req, res, next) => {
   try {
     const id = toObjectId(req.params.id);
@@ -190,7 +188,7 @@ router.put("/:id", authenticate, async (req, res, next) => {
   }
 });
 
-// DELETE /events/:id - delete an event and its registrations (protected).
+
 router.delete("/:id", authenticate, async (req, res, next) => {
   try {
     const id = toObjectId(req.params.id);
@@ -200,7 +198,7 @@ router.delete("/:id", authenticate, async (req, res, next) => {
     const existing = await events.findOne({ _id: id });
     if (!existing) return res.status(404).json({ message: "Event not found." });
 
-    // Remove dependent registrations so the dashboard has no orphan records.
+  
     const removed = await req.app.locals.db
       .collection("registrations")
       .deleteMany({ eventId: id });

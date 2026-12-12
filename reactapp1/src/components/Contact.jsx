@@ -33,7 +33,7 @@ export default function Contact() {
       return
     }
 
-    // No backend for messages yet, so this only confirms on screen.
+    
     setSent(true)
     setForm({ name: '', email: '', phone: '', message: '' })
   }

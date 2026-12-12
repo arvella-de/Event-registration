@@ -12,8 +12,7 @@ const {
 
 const router = express.Router();
 
-// Validate a registration payload. For PUT we merge in the existing document
-// so callers may send only the fields they changed.
+
 function validateRegistration(body, existing = null) {
   const pick = (key, fallback) =>
     body[key] === undefined ? fallback : body[key];
@@ -84,14 +83,14 @@ function validateRegistration(body, existing = null) {
   return { values, errors };
 }
 
-// Count confirmed registrations for an event. Used to enforce capacity.
+
 async function countConfirmed(db, eventId, excludeId = null) {
   const query = { eventId, status: "confirmed" };
   if (excludeId) query._id = { $ne: excludeId };
   return db.collection("registrations").countDocuments(query);
 }
 
-// A shared aggregation that joins the event so the UI can show its title.
+
 function basePipeline() {
   return [
     {
@@ -114,9 +113,7 @@ function basePipeline() {
   ];
 }
 
-// GET /registrations
-// Filters: ?search= (name/regNumber), ?event= (eventId), ?department=
-// Sort: ?sort=newest|oldest|name|eventDate
+
 router.get("/", async (req, res, next) => {
   try {
     const { search, event, department, sort } = req.query;
@@ -170,7 +167,6 @@ router.get("/", async (req, res, next) => {
   }
 });
 
-// GET /registrations/:id
 router.get("/:id", async (req, res, next) => {
   try {
     const id = toObjectId(req.params.id);
@@ -193,7 +189,7 @@ router.get("/:id", async (req, res, next) => {
   }
 });
 
-// POST /registrations - register a student (protected).
+
 router.post("/", authenticate, async (req, res, next) => {
   try {
     const { values, errors } = validateRegistration(req.body);
@@ -210,7 +206,7 @@ router.post("/", authenticate, async (req, res, next) => {
       return res.status(404).json({ message: "Event not found." });
     }
 
-    // Business rule: a student cannot register twice for the same event.
+    
     const duplicate = await registrations.findOne({
       eventId: values.eventId,
       regNumber: values.regNumber,
@@ -221,7 +217,7 @@ router.post("/", authenticate, async (req, res, next) => {
       });
     }
 
-    // Business rule: block new confirmed seats once capacity is reached.
+    
     if (values.status === "confirmed") {
       const confirmed = await countConfirmed(db, values.eventId);
       if (confirmed >= Number(event.capacity)) {
@@ -246,7 +242,7 @@ router.post("/", authenticate, async (req, res, next) => {
       },
     });
   } catch (error) {
-    // Unique compound index fallback for concurrent duplicate requests.
+    
     if (error.code === 11000) {
       return res.status(409).json({
         message: "This student is already registered for this event.",
@@ -256,7 +252,7 @@ router.post("/", authenticate, async (req, res, next) => {
   }
 });
 
-// PUT /registrations/:id - edit a registration (protected).
+
 router.put("/:id", authenticate, async (req, res, next) => {
   try {
     const id = toObjectId(req.params.id);
@@ -326,7 +322,7 @@ router.put("/:id", authenticate, async (req, res, next) => {
   }
 });
 
-// DELETE /registrations/:id - remove a registration (protected).
+
 router.delete("/:id", authenticate, async (req, res, next) => {
   try {
     const id = toObjectId(req.params.id);

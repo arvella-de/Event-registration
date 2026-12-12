@@ -32,8 +32,7 @@ const TABS = [
 export default function Dashboard() {
   const [searchParams, setSearchParams] = useSearchParams()
 
-  // The active tab is stored in the URL so the Events page can deep-link
-  // straight into "New Registration" with an event preselected.
+  
   const requested = searchParams.get('tab')
   const activeTab = TABS.some((tab) => tab.id === requested)
     ? requested
