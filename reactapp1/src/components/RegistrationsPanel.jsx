@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
+import { useAuth } from '../context/AuthContext'
 import SearchFilterBar from './SearchFilterBar'
 import RegistrationTable from './RegistrationTable'
 import RegistrationForm from './RegistrationForm'
@@ -7,6 +8,7 @@ import Modal from './Modal'
 import './RegistrationsPanel.css'
 
 export default function RegistrationsPanel() {
+  const { isAdmin } = useAuth()
   const [registrations, setRegistrations] = useState([])
   const [events, setEvents] = useState([])
   const [loading, setLoading] = useState(true)
@@ -119,13 +121,17 @@ export default function RegistrationsPanel() {
     <section className="registrationsPanel">
       <div className="panelHeader">
         <div>
-          <h2>Registrations</h2>
+          <h2>{isAdmin ? 'Registrations' : 'My registrations'}</h2>
           <p>
             {loading
               ? 'Loading registrations...'
-              : `${registrations.length} registration${
-                  registrations.length === 1 ? '' : 's'
-                } shown`}
+              : isAdmin
+                ? `${registrations.length} registration${
+                    registrations.length === 1 ? '' : 's'
+                  } shown`
+                : `You have ${registrations.length} registration${
+                    registrations.length === 1 ? '' : 's'
+                  }`}
           </p>
         </div>
       </div>
@@ -159,6 +165,11 @@ export default function RegistrationsPanel() {
           onEdit={setEditing}
           onDelete={handleDelete}
           busyId={busyId}
+          emptyMessage={
+            isAdmin
+              ? 'No registrations match your filters.'
+              : 'You have no registrations yet. Use New Registration to reserve a seat.'
+          }
         />
       )}
 

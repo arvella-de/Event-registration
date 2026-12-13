@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router'
+import { useAuth } from '../context/AuthContext'
 import Overview from './Overview'
 import EventsManager from './EventsManager'
 import RegistrationsPanel from './RegistrationsPanel'
@@ -29,16 +30,30 @@ const TABS = [
   },
 ]
 
+const STUDENT_TAB_DESCRIPTIONS = {
+  registrations: 'View and manage your own event registrations.',
+  'new-registration': 'Reserve your seat in an upcoming event.',
+}
+
 export default function Dashboard() {
   const [searchParams, setSearchParams] = useSearchParams()
+  const { isAdmin } = useAuth()
 
-  
+  // Overview (school-wide stats) and Events are admin-only sections.
+  const visibleTabs = TABS.filter(
+    (tab) => isAdmin || (tab.id !== 'events' && tab.id !== 'overview')
+  ).map((tab) =>
+    !isAdmin && STUDENT_TAB_DESCRIPTIONS[tab.id]
+      ? { ...tab, description: STUDENT_TAB_DESCRIPTIONS[tab.id] }
+      : tab
+  )
+
   const requested = searchParams.get('tab')
-  const activeTab = TABS.some((tab) => tab.id === requested)
+  const activeTab = visibleTabs.some((tab) => tab.id === requested)
     ? requested
-    : 'overview'
+    : visibleTabs[0]?.id
   const preselectedEvent = searchParams.get('event') || ''
-  const active = TABS.find((tab) => tab.id === activeTab)
+  const active = visibleTabs.find((tab) => tab.id === activeTab)
 
   function selectTab(id) {
     const next = new URLSearchParams(searchParams)
@@ -54,7 +69,7 @@ export default function Dashboard() {
         <aside className="dashboard-sidebar">
           <p className="sidebarTitle">Dashboard</p>
           <nav className="sidebarNav" aria-label="Dashboard sections">
-            {TABS.map((tab) => (
+            {visibleTabs.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
@@ -69,7 +84,9 @@ export default function Dashboard() {
             ))}
           </nav>
           <p className="sidebarHint">
-            Use these tabs to manage events and student registrations.
+            {isAdmin
+              ? 'Use these tabs to manage events and student registrations.'
+              : 'Use these tabs to view and manage your registrations.'}
           </p>
         </aside>
 
@@ -79,8 +96,8 @@ export default function Dashboard() {
             <p>{active.description}</p>
           </header>
 
-          {activeTab === 'overview' && <Overview />}
-          {activeTab === 'events' && <EventsManager />}
+          {activeTab === 'overview' && isAdmin && <Overview />}
+          {activeTab === 'events' && isAdmin && <EventsManager />}
           {activeTab === 'registrations' && <RegistrationsPanel />}
           {activeTab === 'new-registration' && (
             <RegistrationForm

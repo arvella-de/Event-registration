@@ -1,10 +1,11 @@
 const express = require("express");
 const authenticate = require("../middleware/auth");
+const { requireAdmin } = require("../middleware/role");
 
 const router = express.Router();
 
 
-router.get("/", authenticate, async (req, res, next) => {
+router.get("/", authenticate, requireAdmin, async (req, res, next) => {
   try {
     const db = req.app.locals.db;
     const events = await db

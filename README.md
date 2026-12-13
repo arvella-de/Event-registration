@@ -111,20 +111,23 @@ Public endpoints:
 | POST   | `/login`              | Returns a signed JWT + user                   |
 | GET    | `/events`             | List events with seat counts                  |
 | GET    | `/events/:id`         | Single event with seat counts                 |
-| GET    | `/registrations`      | List registrations (`search`, `event`, `department`, `sort`) |
-| GET    | `/registrations/:id`  | Single registration                           |
 
 Protected endpoints (send `Authorization: Bearer <token>`):
 
 | Method | Endpoint              | Description                          |
 | ------ | --------------------- | ------------------------------------ |
-| POST   | `/events`             | Create event                         |
-| PUT    | `/events/:id`         | Update event                         |
-| DELETE | `/events/:id`         | Delete event + its registrations     |
-| POST   | `/registrations`      | Create registration                  |
-| PUT    | `/registrations/:id`  | Update registration                  |
-| DELETE | `/registrations/:id`  | Delete registration                  |
-| GET    | `/stats`              | Dashboard summary data               |
+| GET    | `/registrations`      | List registrations (`search`, `event`, `department`, `sort`) — students get only their own, admins get all |
+| GET    | `/registrations/:id`  | Single registration — own only (admins: any) |
+| POST   | `/events`             | Create event (**admin only**)        |
+| PUT    | `/events/:id`         | Update event (**admin only**)        |
+| DELETE | `/events/:id`         | Delete event + its registrations (**admin only**) |
+| POST   | `/registrations`      | Create registration (owned by the logged-in user) |
+| PUT    | `/registrations/:id`  | Update registration — own only (admins: any) |
+| DELETE | `/registrations/:id`  | Delete registration — own only (admins: any) |
+| GET    | `/stats`              | Dashboard summary data (**admin only**)       |
+
+Admin accounts are listed in `ADMIN_USERNAMES` (comma-separated) in `backend/.env`;
+everyone who signs up becomes a student.
 
 ### Registration query examples
 
