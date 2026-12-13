@@ -1,6 +1,10 @@
 const express = require("express");
 const authenticate = require("../middleware/auth");
 const {
+  isAdminUser,
+  canAccessRegistration,
+} = require("../middleware/role");
+const {
   EMAIL_REGEX,
   REG_NUMBER_REGEX,
   PHONE_REGEX,
@@ -114,10 +118,15 @@ function basePipeline() {
 }
 
 
-router.get("/", async (req, res, next) => {
+router.get("/", authenticate, async (req, res, next) => {
   try {
     const { search, event, department, sort } = req.query;
     const match = {};
+
+    // Students only ever see their own registrations; admins see all.
+    if (!isAdminUser(req.user)) {
+      match.ownerUsername = req.user.username;
+    }
 
     if (search && String(search).trim()) {
       const pattern = escapeRegex(String(search).trim());
@@ -167,7 +176,7 @@ router.get("/", async (req, res, next) => {
   }
 });
 
-router.get("/:id", async (req, res, next) => {
+router.get("/:id", authenticate, async (req, res, next) => {
   try {
     const id = toObjectId(req.params.id);
     if (!id) {
@@ -181,6 +190,12 @@ router.get("/:id", async (req, res, next) => {
 
     if (rows.length === 0) {
       return res.status(404).json({ message: "Registration not found." });
+    }
+
+    if (!canAccessRegistration(req.user, rows[0])) {
+      return res.status(403).json({
+        message: "You can only view your own registrations.",
+      });
     }
 
     res.status(200).json(rows[0]);
@@ -228,7 +243,13 @@ router.post("/", authenticate, async (req, res, next) => {
     }
 
     const now = new Date();
-    const registration = { ...values, createdAt: now, updatedAt: now };
+    const registration = {
+      ...values,
+      // Ownership: the logged-in user who created it (admins may manage all).
+      ownerUsername: req.user.username,
+      createdAt: now,
+      updatedAt: now,
+    };
     const result = await registrations.insertOne(registration);
 
     res.status(201).json({
@@ -267,6 +288,12 @@ router.put("/:id", authenticate, async (req, res, next) => {
     const existing = await registrations.findOne({ _id: id });
     if (!existing) {
       return res.status(404).json({ message: "Registration not found." });
+    }
+
+    if (!canAccessRegistration(req.user, existing)) {
+      return res.status(403).json({
+        message: "You can only edit your own registrations.",
+      });
     }
 
     const { values, errors } = validateRegistration(req.body, existing);
@@ -330,9 +357,19 @@ router.delete("/:id", authenticate, async (req, res, next) => {
       return res.status(400).json({ message: "Invalid registration id." });
     }
 
-    const result = await req.app.locals.db
-      .collection("registrations")
-      .deleteOne({ _id: id });
+    const registrations = req.app.locals.db.collection("registrations");
+    const existing = await registrations.findOne({ _id: id });
+    if (!existing) {
+      return res.status(404).json({ message: "Registration not found." });
+    }
+
+    if (!canAccessRegistration(req.user, existing)) {
+      return res.status(403).json({
+        message: "You can only delete your own registrations.",
+      });
+    }
+
+    const result = await registrations.deleteOne({ _id: id });
 
     if (result.deletedCount === 0) {
       return res.status(404).json({ message: "Registration not found." });

@@ -1,5 +1,6 @@
 const express = require("express");
 const authenticate = require("../middleware/auth");
+const { requireAdmin } = require("../middleware/role");
 const {
   TIME_REGEX,
   toObjectId,
@@ -115,7 +116,7 @@ router.get("/:id", async (req, res, next) => {
 });
 
 
-router.post("/", authenticate, async (req, res, next) => {
+router.post("/", authenticate, requireAdmin, async (req, res, next) => {
   try {
     const { values, errors } = validateEvent(req.body);
     if (Object.keys(errors).length > 0) {
@@ -148,7 +149,7 @@ router.post("/", authenticate, async (req, res, next) => {
 });
 
 
-router.put("/:id", authenticate, async (req, res, next) => {
+router.put("/:id", authenticate, requireAdmin, async (req, res, next) => {
   try {
     const id = toObjectId(req.params.id);
     if (!id) return res.status(400).json({ message: "Invalid event id." });
@@ -189,28 +190,33 @@ router.put("/:id", authenticate, async (req, res, next) => {
 });
 
 
-router.delete("/:id", authenticate, async (req, res, next) => {
-  try {
+router.delete(
+  "/:id",
+  authenticate,
+  requireAdmin,
+  async (req, res, next) => {
     const id = toObjectId(req.params.id);
     if (!id) return res.status(400).json({ message: "Invalid event id." });
 
-    const events = req.app.locals.db.collection("events");
-    const existing = await events.findOne({ _id: id });
-    if (!existing) return res.status(404).json({ message: "Event not found." });
+    try {
+      const events = req.app.locals.db.collection("events");
+      const existing = await events.findOne({ _id: id });
+      if (!existing)
+        return res.status(404).json({ message: "Event not found." });
 
-  
-    const removed = await req.app.locals.db
-      .collection("registrations")
-      .deleteMany({ eventId: id });
-    await events.deleteOne({ _id: id });
+      const removed = await req.app.locals.db
+        .collection("registrations")
+        .deleteMany({ eventId: id });
+      await events.deleteOne({ _id: id });
 
-    res.status(200).json({
-      message: "Event deleted successfully.",
-      deletedRegistrations: removed.deletedCount,
-    });
-  } catch (error) {
-    next(error);
+      res.status(200).json({
+        message: "Event deleted successfully.",
+        deletedRegistrations: removed.deletedCount,
+      });
+    } catch (error) {
+      next(error);
+    }
   }
-});
+);
 
 module.exports = router;

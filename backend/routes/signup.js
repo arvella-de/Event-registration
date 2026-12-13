@@ -49,6 +49,8 @@ router.post("/", async (req, res, next) => {
       name,
       username,
       passwordHash,
+      // Signups are always students; admins come from ADMIN_USERNAMES.
+      role: "student",
       createdAt: new Date(),
     });
 

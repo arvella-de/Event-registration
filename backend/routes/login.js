@@ -2,6 +2,7 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const config = require("../config");
+const { resolveRole } = require("../middleware/role");
 
 const router = express.Router();
 
@@ -38,8 +39,10 @@ router.post("/", async (req, res, next) => {
     }
 
     
+    const role = resolveRole(user.username, user.role);
+
     const token = jwt.sign(
-      { username: user.username, name: user.name },
+      { username: user.username, name: user.name, role },
       config.jwtSecret,
       { expiresIn: config.jwtExpiresIn }
     );
@@ -47,7 +50,7 @@ router.post("/", async (req, res, next) => {
     return res.status(200).json({
       message: "Login successful!",
       token,
-      user: { name: user.name, username: user.username },
+      user: { name: user.name, username: user.username, role },
     });
   } catch (error) {
     next(error);

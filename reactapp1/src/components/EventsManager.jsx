@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
+import { useAuth } from '../context/AuthContext'
 import EventForm from './EventForm'
 import './EventsManager.css'
 
 export default function EventsManager() {
+  const { isAdmin } = useAuth()
   const [events, setEvents] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -71,11 +73,13 @@ export default function EventsManager() {
 
   return (
     <section className="eventsManager">
-      <EventForm
-        initialEvent={editing}
-        onSaved={handleSaved}
-        onCancel={editing ? () => setEditing(null) : undefined}
-      />
+      {isAdmin && (
+        <EventForm
+          initialEvent={editing}
+          onSaved={handleSaved}
+          onCancel={editing ? () => setEditing(null) : undefined}
+        />
+      )}
 
       {success && (
         <p className="page-message success" role="status">
@@ -90,13 +94,17 @@ export default function EventsManager() {
 
       <div className="eventsListHeader">
         <h2>Published events</h2>
-        <p>Edit or delete an event below.</p>
+        {isAdmin && <p>Edit or delete an event below.</p>}
       </div>
 
       {loading ? (
         <p className="page-message">Loading events...</p>
       ) : events.length === 0 ? (
-        <p className="page-message">No events yet. Create the first one above.</p>
+        <p className="page-message">
+          {isAdmin
+            ? 'No events yet. Create the first one above.'
+            : 'No events published yet.'}
+        </p>
       ) : (
         <div className="eventAdminGrid">
           {events.map((event) => {
@@ -133,25 +141,27 @@ export default function EventsManager() {
                   </div>
                 </dl>
 
-                <div className="eventAdminActions">
-                  <button
-                    type="button"
-                    className="actionButton edit"
-                    onClick={() => startEdit(event)}
-                    aria-label={`Edit event ${event.title}`}
-                  >
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    className="actionButton delete"
-                    onClick={() => handleDelete(event)}
-                    disabled={busyId === event._id}
-                    aria-label={`Delete event ${event.title}`}
-                  >
-                    {busyId === event._id ? 'Deleting...' : 'Delete'}
-                  </button>
-                </div>
+                {isAdmin && (
+                  <div className="eventAdminActions">
+                    <button
+                      type="button"
+                      className="actionButton edit"
+                      onClick={() => startEdit(event)}
+                      aria-label={`Edit event ${event.title}`}
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      className="actionButton delete"
+                      onClick={() => handleDelete(event)}
+                      disabled={busyId === event._id}
+                      aria-label={`Delete event ${event.title}`}
+                    >
+                      {busyId === event._id ? 'Deleting...' : 'Delete'}
+                    </button>
+                  </div>
+                )}
               </article>
             )
           })}

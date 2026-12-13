@@ -6,9 +6,10 @@ export default function RegistrationTable({
   onEdit,
   onDelete,
   busyId,
+  emptyMessage = 'No registrations match your filters.',
 }) {
   if (registrations.length === 0) {
-    return <p className="empty-message">No registrations match your filters.</p>
+    return <p className="empty-message">{emptyMessage}</p>
   }
 
   return (

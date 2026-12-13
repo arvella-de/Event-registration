@@ -1,6 +1,7 @@
 const { MongoClient } = require("mongodb");
 const bcrypt = require("bcryptjs");
 const config = require("./config");
+const { resolveRole } = require("./middleware/role");
 
 
 function daysFromNow(days) {
@@ -116,18 +117,30 @@ async function seed() {
     await registrationsCollection.insertMany(registrationDocs);
 
     // Demo login so the dashboard can be opened immediately.
+    const demoRole = resolveRole("demo");
     const demo = await usersCollection.findOne({ username: "demo" });
     if (!demo) {
       await usersCollection.insertOne({
         name: "Demo Student",
         username: "demo",
         passwordHash: await bcrypt.hash("demo123", 10),
+        role: demoRole,
         createdAt: now,
       });
+    } else if (demo.role !== demoRole) {
+      await usersCollection.updateOne(
+        { username: "demo" },
+        { $set: { role: demoRole } }
+      );
     }
 
     console.log(`Seeded ${eventIds.length} events and ${registrationDocs.length} registrations.`);
     console.log("Demo login -> username: demo / password: demo123");
+    console.log(
+      `Admins (ADMIN_USERNAMES): ${
+        config.adminUsernames.length ? config.adminUsernames.join(", ") : "none configured"
+      }`
+    );
   } finally {
     await client.close();
   }
